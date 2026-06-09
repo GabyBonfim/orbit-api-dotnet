@@ -45,6 +45,34 @@ public static class DatabaseSeeder
             Console.WriteLine($"[Seeder Erro] Falha ao injetar admin: {ex.Message}");
         }
 
+        // SEED DO ADMIN NA TABELA DE ASTRONAUTAS (para o login funcionar)
+        try
+        {
+            var adminExiste = await context.Astronautas
+                .AnyAsync(a => a.Email == "admin@orbit.com");
+
+            if (!adminExiste)
+            {
+                context.Astronautas.Add(new Astronauta
+                {
+                    Nome = "Administrador Orbit",
+                    Funcao = "Admin",
+                    Email = "admin@orbit.com",
+                    Senha = "admin123",
+                    Fadiga = 0,
+                    Hidratacao = 100,
+                    Oxigenacao = 100,
+                    TemperaturaCorporal = 36.5m
+                });
+                await context.SaveChangesAsync();
+                Console.WriteLine("[Seeder] Admin injetado na tabela de astronautas com sucesso.");
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[Seeder Erro] Falha ao injetar admin nos astronautas: {ex.Message}");
+        }
+
         // SEED DO ASTRONAUTA MATHEUS (login do app)
         try
         {
